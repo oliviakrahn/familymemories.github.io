@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Family Memories ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 25px 15px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    background: #f8f3eb;
+    color: #493b32;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    color: #8b3c35;
+  }
+
+  .subtitle {
+    color: #88786b;
+    font-size: 16px;
+    margin-bottom: 25px;
+  }
+
+  #familyPhoto {
+    width: 100%;
+    max-height: 550px;
+    object-fit: contain;
+    border-radius: 14px;
+    background: #eee5da;
+    box-shadow: 0 5px 20px #00000020;
+  }
+
+  .message {
+    margin: 22px 0;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  button {
+    background: #8b3c35;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #692b27;
+  }
+
+  .footer {
+    margin-top: 28px;
+    font-size: 13px;
+    color: #9b8a7d;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Our Family Memories ❤️</h1>
+
+  <div class="subtitle">
+    A little piece of our family, just for you.
+  </div>
+
+  <img id="familyPhoto" src="" alt="A family memory">
+
+  <div class="message">
+    No matter how much time passes,<br>
+    these memories are always ours. ❤️
+  </div>
+
+  <button onclick="showRandomPhoto()">
+    Show me another memory
+  </button>
+
+  <div class="footer">
+    Made with love, just for you.
+  </div>
+
+</div>
+
+<script>
+
+  // ADD YOUR PHOTO FILENAMES HERE
+  const photos = [
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg",
+    "photo4.jpg",
+    "photo5.jpg",
+    "photo6.jpg"
+  ];
+
+  function showRandomPhoto() {
+
+    let previous = localStorage.getItem("lastFamilyPhoto");
+    let available = photos.filter(photo => photo !== previous);
+
+    if (available.length === 0) {
+      available = photos;
+    }
+
+    const randomPhoto =
+      available[Math.floor(Math.random() * available.length)];
+
+    document.getElementById("familyPhoto").src = randomPhoto;
+
+    localStorage.setItem("lastFamilyPhoto", randomPhoto);
+  }
+
+  showRandomPhoto();
+
+</script>
+
+</body>
+</html>
